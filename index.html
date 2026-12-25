@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toplama Bahçesi — 2. Sınıf Matematik</title>
+  <title>Matematik Bahçesi — 2. Sınıf Matematik</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
@@ -23,13 +23,12 @@
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">🌻</div>
         <div>
-          <h1 class="brand-title">Toplama Bahçesi</h1>
-          <p class="brand-sub">2. Sınıf Alt Alta Toplama</p>
+          <h1 class="brand-title">Matematik Bahçesi</h1>
+          <p class="brand-sub">2. Sınıf MEB Müfredatı • Eğlenceli Pratik</p>
         </div>
       </div>
 
       <div class="top-controls">
-        <!-- Profile Switcher for the daughters -->
         <div class="profile-switcher" role="group" aria-label="Öğrenci seçimi">
           <button class="profile-pill active" id="profileBtn0" data-profile="0" type="button">
             <span class="profile-avatar" id="profileAvatar0">🦋</span>
@@ -51,187 +50,387 @@
       </div>
     </header>
 
-    <!-- Mode & Level Selector Bar -->
-    <section class="control-strip" aria-label="Mod ve seviye ayarları">
-      <div class="mode-tabs" role="tablist" aria-label="Çalışma modu">
-        <button class="mode-tab active" data-mode="guided" role="tab" aria-selected="true" type="button">
-          <span class="tab-icon">🧩</span> Adım Adım Öğren
-        </button>
-        <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false" type="button">
-          <span class="tab-icon">✏️</span> Kendim Çözeceğim
-        </button>
-      </div>
+    <!-- 2nd Grade Topic Navigation -->
+    <nav class="topic-nav" role="tablist" aria-label="2. Sınıf Matematik Konuları">
+      <button class="topic-pill active" data-topic="addition" role="tab" aria-selected="true" type="button">
+        <span>➕</span> Toplama
+      </button>
+      <button class="topic-pill" data-topic="subtraction" role="tab" aria-selected="false" type="button">
+        <span>➖</span> Çıkarma
+      </button>
+      <button class="topic-pill" data-topic="muldiv" role="tab" aria-selected="false" type="button">
+        <span>✖️</span> Çarpma & Bölme
+      </button>
+      <button class="topic-pill" data-topic="numbers" role="tab" aria-selected="false" type="button">
+        <span>🔢</span> Sayılar & Örüntü
+      </button>
+      <button class="topic-pill" data-topic="timemoney" role="tab" aria-selected="false" type="button">
+        <span>⏰</span> Saat & Para
+      </button>
+      <button class="topic-pill" data-topic="fracgeo" role="tab" aria-selected="false" type="button">
+        <span>🍰</span> Kesir & Geometri
+      </button>
+    </nav>
 
-      <div class="level-pills" role="group" aria-label="Seviye seçimi">
-        <button class="level-pill" data-level="worksheet" type="button">📄 Ödev Sayfası</button>
-        <button class="level-pill" data-level="two_no_carry" type="button">🌱 2 Sayı</button>
-        <button class="level-pill active" data-level="three_no_carry" type="button">🌼 3 Sayı (Eldesiz)</button>
-        <button class="level-pill" data-level="three_carry" type="button">🌟 3 Sayı (Eldeli)</button>
-        <button class="level-pill" data-level="mixed" type="button">🚀 Karışık</button>
-      </div>
-    </section>
-
-    <!-- Main Workspace -->
-    <main class="workspace">
-      <!-- Left / Center: The Math Problem Card -->
-      <section class="problem-stage">
-        <div class="progress-row">
-          <div class="progress-info">
-            <span class="question-counter" id="questionCounter">Soru 1</span>
-            <span class="streak-pill" id="streakPill">🔥 Seri: 0</span>
-          </div>
-          <div class="stage-toggles">
-            <label class="toggle-chip">
-              <input type="checkbox" id="showBlocksToggle" checked />
-              <span>🧱 Blokları Göster</span>
-            </label>
-            <button class="btn-soft" id="skipBtn" type="button">Yeni Soru ↻</button>
-          </div>
+    <!-- ==================== VIEW 1: ALT ALTA TOPLAMA ==================== -->
+    <div id="additionView">
+      <section class="control-strip" aria-label="Toplama mod ve seviye ayarları">
+        <div class="mode-tabs" role="tablist" aria-label="Çalışma modu">
+          <button class="mode-tab active" data-mode="guided" role="tab" aria-selected="true" type="button">
+            <span class="tab-icon">🧩</span> Adım Adım Öğren
+          </button>
+          <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false" type="button">
+            <span class="tab-icon">✏️</span> Kendim Çözeceğim
+          </button>
         </div>
 
-        <!-- Step Instruction Banner -->
-        <div class="guide-banner" id="guideBanner" aria-live="polite">
-          <div class="guide-mascot" id="guideMascot" aria-hidden="true">🦉</div>
-          <div class="guide-text-wrap">
-            <div class="guide-step-tag" id="guideStepTag">ADIM 1 • BİRLER BASAMAĞI</div>
-            <p class="guide-message" id="guideMessage">Önce sağdaki turuncu sütundaki (Birler) sayıları toplayalım!</p>
-          </div>
+        <div class="level-pills" role="group" aria-label="Seviye seçimi">
+          <button class="level-pill active" data-level="worksheet" type="button">📄 Ödev Sayfası</button>
+          <button class="level-pill" data-level="two_no_carry" type="button">🌱 2 Sayı</button>
+          <button class="level-pill" data-level="three_no_carry" type="button">🌼 3 Sayı (Eldesiz)</button>
+          <button class="level-pill" data-level="three_carry" type="button">🌟 3 Sayı (Eldeli)</button>
+          <button class="level-pill" data-level="mixed" type="button">🚀 Karışık</button>
         </div>
+      </section>
 
-        <!-- Math Card + Visual Helper Side by Side -->
-        <div class="math-layout">
-          <!-- Vertical Addition Card -->
-          <div class="worksheet-card" id="worksheetCard">
-            <div class="column-headers">
-              <div class="col-spacer"></div>
-              <div class="col-head col-tens" id="colHeadTens">
-                <span class="col-label">ONLAR</span>
-              </div>
-              <div class="col-head col-ones" id="colHeadOnes">
-                <span class="col-label">BİRLER</span>
-              </div>
+      <main class="workspace">
+        <section class="problem-stage">
+          <div class="progress-row">
+            <div class="progress-info">
+              <span class="question-counter" id="questionCounter">Soru 1</span>
+              <span class="streak-pill js-streak-pill">🔥 Seri: 0</span>
             </div>
+            <div class="stage-toggles">
+              <label class="toggle-chip">
+                <input type="checkbox" id="showBlocksToggle" checked />
+                <span>🧱 Blokları Göster</span>
+              </label>
+              <button class="btn-soft" id="skipBtn" type="button">Yeni Soru ↻</button>
+            </div>
+          </div>
 
-            <!-- Carry (Elde) Row -->
-            <div class="carry-row" id="carryRow">
-              <div class="col-spacer"></div>
-              <div class="carry-slot">
-                <button
-                  type="button"
-                  class="carry-box"
-                  id="carryBox"
-                  aria-label="Elde kutusu"
-                  title="Elde gelen onluk"
-                >
-                  <span class="carry-caption">ELDE</span>
-                  <span class="carry-val" id="carryVal"></span>
+          <div class="guide-banner" id="guideBanner" aria-live="polite">
+            <div class="guide-mascot" id="guideMascot" aria-hidden="true">🦉</div>
+            <div class="guide-text-wrap">
+              <div class="guide-step-tag" id="guideStepTag">ADIM 1 • BİRLER BASAMAĞI</div>
+              <p class="guide-message" id="guideMessage">Önce sağdaki turuncu sütundaki (Birler) sayıları toplayalım!</p>
+            </div>
+          </div>
+
+          <div class="math-layout">
+            <div class="worksheet-card" id="worksheetCard">
+              <div class="column-headers">
+                <div class="col-spacer"></div>
+                <div class="col-head col-tens" id="colHeadTens"><span class="col-label">ONLAR</span></div>
+                <div class="col-head col-ones" id="colHeadOnes"><span class="col-label">BİRLER</span></div>
+              </div>
+
+              <div class="carry-row">
+                <div class="col-spacer"></div>
+                <div class="carry-slot">
+                  <button type="button" class="carry-box" id="carryBox" aria-label="Elde kutusu" title="Elde gelen onluk">
+                    <span class="carry-caption">ELDE</span>
+                    <span class="carry-val" id="carryVal"></span>
+                  </button>
+                </div>
+                <div class="col-ones-empty"></div>
+              </div>
+
+              <div class="addends-container" id="addendsContainer"></div>
+              <div class="sum-line"></div>
+
+              <div class="answer-row">
+                <div class="col-spacer"></div>
+                <button type="button" class="digit-input tens-input" id="tensInput" aria-label="Onlar basamağı cevabı">
+                  <span class="digit-value" id="tensInputVal"></span>
+                </button>
+                <button type="button" class="digit-input ones-input" id="onesInput" aria-label="Birler basamağı cevabı">
+                  <span class="digit-value" id="onesInputVal"></span>
                 </button>
               </div>
-              <div class="col-ones-empty"></div>
+
+              <div class="flying-carry" id="flyingCarry" aria-hidden="true">+1</div>
             </div>
 
-            <!-- Addend Rows (injected dynamically) -->
-            <div class="addends-container" id="addendsContainer"></div>
+            <aside class="helper-panel">
+              <div class="helper-card">
+                <div class="helper-title">
+                  <span id="helperTitleIcon">🧮</span>
+                  <span id="helperTitleText">Kolay Toplama Yolu</span>
+                </div>
+                <div class="step-breakdown" id="stepBreakdown"></div>
+                <div class="helper-actions">
+                  <button class="btn-hint" id="hintBtn" type="button">💡 İpucu Göster</button>
+                  <button class="btn-hint secondary" id="countBeadsBtn" type="button">👆 Noktaları Say</button>
+                </div>
+              </div>
 
-            <div class="sum-line"></div>
-
-            <!-- Answer Input Row -->
-            <div class="answer-row">
-              <div class="col-spacer"></div>
-              <button type="button" class="digit-input tens-input" id="tensInput" aria-label="Onlar basamağı cevabı">
-                <span class="digit-value" id="tensInputVal"></span>
-              </button>
-              <button type="button" class="digit-input ones-input" id="onesInput" aria-label="Birler basamağı cevabı">
-                <span class="digit-value" id="onesInputVal"></span>
-              </button>
-            </div>
-
-            <!-- Flying Carry Animation Element -->
-            <div class="flying-carry" id="flyingCarry" aria-hidden="true">+1</div>
+              <div class="helper-card blocks-card" id="blocksCard">
+                <div class="helper-title">
+                  <span>🧱</span>
+                  <span>Onluk ve Birlik Blokları</span>
+                </div>
+                <div class="blocks-legend">
+                  <span class="legend-item"><i class="legend-rod"></i> 10'luk Çubuk</span>
+                  <span class="legend-item"><i class="legend-cube"></i> 1'lik Küp</span>
+                </div>
+                <div class="blocks-stage" id="blocksStage"></div>
+                <div class="bundle-callout hidden" id="bundleCallout">
+                  ✨ 10 tane birlik birleşti → <strong>1 Onluk (Elde +1)</strong> oldu!
+                </div>
+              </div>
+            </aside>
           </div>
 
-          <!-- Visual & Step-by-Step Helper Panel -->
-          <aside class="helper-panel" id="helperPanel">
-            <div class="helper-card" id="stepMathCard">
-              <div class="helper-title">
-                <span id="helperTitleIcon">🧮</span>
-                <span id="helperTitleText">Kolay Toplama Yolu</span>
-              </div>
-              <div class="step-breakdown" id="stepBreakdown">
-                <!-- Dynamic step breakdown e.g. 1 + 5 = 6, 6 + 4 = 10 -->
-              </div>
-              <div class="helper-actions">
-                <button class="btn-hint" id="hintBtn" type="button">💡 İpucu Göster</button>
-                <button class="btn-hint secondary" id="countBeadsBtn" type="button">👆 Noktaları Say</button>
-              </div>
-            </div>
+          <div class="feedback-bar hidden" id="feedbackBar" role="status" aria-live="polite">
+            <div class="feedback-text" id="feedbackText"></div>
+            <button class="btn-primary hidden" id="nextQuestionBtn" type="button">Sonraki Soru →</button>
+          </div>
+        </section>
 
-            <div class="helper-card blocks-card" id="blocksCard">
-              <div class="helper-title">
-                <span>🧱</span>
-                <span>Onluk ve Birlik Blokları</span>
-              </div>
-              <div class="blocks-legend">
-                <span class="legend-item"><i class="legend-rod"></i> 10'luk Çubuk</span>
-                <span class="legend-item"><i class="legend-cube"></i> 1'lik Küp</span>
-              </div>
-              <div class="blocks-stage" id="blocksStage">
-                <!-- Dynamic visual blocks for each addend -->
-              </div>
-              <div class="bundle-callout hidden" id="bundleCallout">
-                ✨ 10 tane birlik birleşti → <strong>1 Onluk (Elde +1)</strong> oldu!
-              </div>
+        <section class="numpad-panel" aria-label="Sayı tuş takımı">
+          <div class="numpad-header">
+            <span class="numpad-target-label" id="numpadTargetLabel">Birler basamağını seç:</span>
+          </div>
+          <div class="numpad-grid">
+            <button class="num-key" data-num="1" type="button">1</button>
+            <button class="num-key" data-num="2" type="button">2</button>
+            <button class="num-key" data-num="3" type="button">3</button>
+            <button class="num-key" data-num="4" type="button">4</button>
+            <button class="num-key" data-num="5" type="button">5</button>
+            <button class="num-key" data-num="6" type="button">6</button>
+            <button class="num-key" data-num="7" type="button">7</button>
+            <button class="num-key" data-num="8" type="button">8</button>
+            <button class="num-key" data-num="9" type="button">9</button>
+            <button class="num-key key-clear" id="clearKey" type="button" aria-label="Sil">⌫</button>
+            <button class="num-key" data-num="0" type="button">0</button>
+            <button class="num-key key-check" id="checkKey" type="button">Kontrol ✓</button>
+          </div>
+          <div class="numpad-tip">Klavyeden rakam yazabilir, <kbd>Enter</kbd> ile kontrol edebilirsin!</div>
+          <div class="reward-meter">
+            <div class="reward-meter-top">
+              <span>🎁 Yeni Çıkartma İçin</span>
+              <span class="js-reward-text">0 / 5 ⭐</span>
             </div>
-          </aside>
+            <div class="reward-bar-track">
+              <div class="reward-bar-fill js-reward-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== VIEW 2: ALT ALTA ÇIKARMA ==================== -->
+    <div id="subtractionView" class="hidden">
+      <section class="control-strip" aria-label="Çıkarma mod ve seviye ayarları">
+        <div class="mode-tabs" role="tablist" aria-label="Çıkarma modu">
+          <button class="mode-tab active" data-mode="guided" role="tab" aria-selected="true" type="button">
+            <span class="tab-icon">🧩</span> Adım Adım Öğren
+          </button>
+          <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false" type="button">
+            <span class="tab-icon">✏️</span> Kendim Çözeceğim
+          </button>
         </div>
 
-        <!-- Feedback & Next Action Banner -->
-        <div class="feedback-bar hidden" id="feedbackBar" role="status" aria-live="polite">
-          <div class="feedback-text" id="feedbackText"></div>
-          <button class="btn-primary hidden" id="nextQuestionBtn" type="button">Sonraki Soru →</button>
+        <div class="level-pills" role="group" aria-label="Çıkarma seviyesi">
+          <button class="level-pill active" data-level="no_borrow" type="button">🌱 Onluk Bozmadan</button>
+          <button class="level-pill" data-level="borrow" type="button">🌟 Onluk Bozarak</button>
+          <button class="level-pill" data-level="mixed" type="button">🚀 Karışık</button>
         </div>
       </section>
 
-      <!-- Right / Bottom: Kid-Friendly Number Pad -->
-      <section class="numpad-panel" aria-label="Sayı tuş takımı">
-        <div class="numpad-header">
-          <span class="numpad-target-label" id="numpadTargetLabel">Birler basamağını seç:</span>
-        </div>
-
-        <div class="numpad-grid" id="numpadGrid">
-          <button class="num-key" data-num="1" type="button">1</button>
-          <button class="num-key" data-num="2" type="button">2</button>
-          <button class="num-key" data-num="3" type="button">3</button>
-          <button class="num-key" data-num="4" type="button">4</button>
-          <button class="num-key" data-num="5" type="button">5</button>
-          <button class="num-key" data-num="6" type="button">6</button>
-          <button class="num-key" data-num="7" type="button">7</button>
-          <button class="num-key" data-num="8" type="button">8</button>
-          <button class="num-key" data-num="9" type="button">9</button>
-          <button class="num-key key-clear" id="clearKey" type="button" aria-label="Sil">⌫</button>
-          <button class="num-key" data-num="0" type="button">0</button>
-          <button class="num-key key-check" id="checkKey" type="button">Kontrol ✓</button>
-        </div>
-
-        <div class="numpad-tip">
-          Klavyeden de rakamları yazabilir, <kbd>Enter</kbd> ile kontrol edebilirsin!
-        </div>
-
-        <!-- Mini Progress to Next Sticker -->
-        <div class="reward-meter">
-          <div class="reward-meter-top">
-            <span>🎁 Yeni Çıkartma İçin</span>
-            <span id="rewardProgressText">0 / 5 ⭐</span>
+      <main class="workspace">
+        <section class="problem-stage">
+          <div class="progress-row">
+            <div class="progress-info">
+              <span class="question-counter" id="subQuestionCounter">Soru 1</span>
+              <span class="streak-pill js-streak-pill">🔥 Seri: 0</span>
+            </div>
+            <div class="stage-toggles">
+              <label class="toggle-chip">
+                <input type="checkbox" id="subShowBlocksToggle" checked />
+                <span>🧱 Blokları Göster</span>
+              </label>
+              <button class="btn-soft" id="subSkipBtn" type="button">Yeni Soru ↻</button>
+            </div>
           </div>
-          <div class="reward-bar-track">
-            <div class="reward-bar-fill" id="rewardBarFill" style="width: 0%"></div>
+
+          <div class="guide-banner" id="subGuideBanner" aria-live="polite">
+            <div class="guide-mascot" id="subGuideMascot" aria-hidden="true">🦉</div>
+            <div class="guide-text-wrap">
+              <div class="guide-step-tag" id="subGuideStepTag">ADIM 1 • BİRLER BASAMAĞI</div>
+              <p class="guide-message" id="subGuideMessage">Sağdaki turuncu sütundan başlayarak çıkaralım!</p>
+            </div>
           </div>
+
+          <div class="math-layout">
+            <div class="worksheet-card sub-card">
+              <div class="column-headers">
+                <div class="col-spacer"></div>
+                <div class="col-head col-tens" id="subColHeadTens"><span class="col-label">ONLAR</span></div>
+                <div class="col-head col-ones" id="subColHeadOnes"><span class="col-label">BİRLER</span></div>
+              </div>
+
+              <!-- Borrowed new numbers row -->
+              <div class="borrow-badges-row">
+                <div class="col-spacer"></div>
+                <div class="borrow-badge tens-badge" id="borrowTensBadge"></div>
+                <div class="borrow-badge ones-badge" id="borrowOnesBadge"></div>
+              </div>
+
+              <div class="addends-container">
+                <div class="addend-row">
+                  <div class="plus-sign"></div>
+                  <div class="digit-cell tens-digit" id="subTopTens">5</div>
+                  <div class="digit-cell ones-digit" id="subTopOnes">8</div>
+                </div>
+                <div class="addend-row">
+                  <div class="plus-sign minus-sign">−</div>
+                  <div class="digit-cell tens-digit" id="subBotTens">2</div>
+                  <div class="digit-cell ones-digit" id="subBotOnes">3</div>
+                </div>
+              </div>
+
+              <div class="sum-line"></div>
+
+              <div class="answer-row">
+                <div class="col-spacer"></div>
+                <button type="button" class="digit-input tens-input" id="subTensInput" aria-label="Çıkarma onlar cevabı">
+                  <span class="digit-value" id="subTensInputVal"></span>
+                </button>
+                <button type="button" class="digit-input ones-input" id="subOnesInput" aria-label="Çıkarma birler cevabı">
+                  <span class="digit-value" id="subOnesInputVal"></span>
+                </button>
+              </div>
+
+              <div class="borrow-action-wrap hidden" id="borrowActionWrap">
+                <button type="button" class="btn-borrow" id="borrowBtn">✨ 1 Onluk Bozalım! (+10 Birlik)</button>
+              </div>
+            </div>
+
+            <aside class="helper-panel">
+              <div class="helper-card">
+                <div class="helper-title">
+                  <span>🧮</span>
+                  <span>Kolay Çıkarma Yolu</span>
+                </div>
+                <div class="step-breakdown" id="subStepBreakdown"></div>
+                <div class="helper-actions">
+                  <button class="btn-hint" id="subHintBtn" type="button">💡 İpucu Göster</button>
+                </div>
+              </div>
+
+              <div class="helper-card blocks-card" id="subBlocksCard">
+                <div class="helper-title">
+                  <span>🧱</span>
+                  <span>Onluk ve Birlik Blokları</span>
+                </div>
+                <div class="blocks-legend">
+                  <span class="legend-item"><i class="legend-rod"></i> 10'luk Çubuk</span>
+                  <span class="legend-item"><i class="legend-cube"></i> 1'lik Küp</span>
+                </div>
+                <div class="blocks-stage" id="subBlocksStage"></div>
+                <div class="bundle-callout hidden" id="subBorrowCallout">
+                  ✨ 1 Onluk çubuk bozuldu → <strong>10 tane sarı birlik</strong> eklendi!
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="feedback-bar hidden" id="subFeedbackBar" role="status" aria-live="polite">
+            <div class="feedback-text" id="subFeedbackText"></div>
+            <button class="btn-primary hidden" id="subNextQuestionBtn" type="button">Sonraki Soru →</button>
+          </div>
+        </section>
+
+        <section class="numpad-panel" aria-label="Çıkarma tuş takımı">
+          <div class="numpad-header">
+            <span class="numpad-target-label" id="subNumpadTargetLabel">Birler basamağını seç:</span>
+          </div>
+          <div class="numpad-grid">
+            <button class="num-key" data-num="1" type="button">1</button>
+            <button class="num-key" data-num="2" type="button">2</button>
+            <button class="num-key" data-num="3" type="button">3</button>
+            <button class="num-key" data-num="4" type="button">4</button>
+            <button class="num-key" data-num="5" type="button">5</button>
+            <button class="num-key" data-num="6" type="button">6</button>
+            <button class="num-key" data-num="7" type="button">7</button>
+            <button class="num-key" data-num="8" type="button">8</button>
+            <button class="num-key" data-num="9" type="button">9</button>
+            <button class="num-key key-clear" id="subClearKey" type="button" aria-label="Sil">⌫</button>
+            <button class="num-key" data-num="0" type="button">0</button>
+            <button class="num-key key-check" id="subCheckKey" type="button">Kontrol ✓</button>
+          </div>
+          <div class="numpad-tip">Klavyeden rakam yazabilir, <kbd>Enter</kbd> ile kontrol edebilirsin!</div>
+          <div class="reward-meter">
+            <div class="reward-meter-top">
+              <span>🎁 Yeni Çıkartma İçin</span>
+              <span class="js-reward-text">0 / 5 ⭐</span>
+            </div>
+            <div class="reward-bar-track">
+              <div class="reward-bar-fill js-reward-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== VIEW 3: DİĞER 2. SINIF KONULARI ==================== -->
+    <div id="activityView" class="hidden">
+      <section class="control-strip" aria-label="Alt konu seçimi">
+        <div class="level-pills" id="actSublevels" role="group"></div>
+        <div class="progress-info">
+          <span class="question-counter" id="actQuestionCounter">Soru 1</span>
+          <span class="streak-pill js-streak-pill">🔥 Seri: 0</span>
+          <button class="btn-soft" id="actSkipBtn" type="button">Yeni Soru ↻</button>
         </div>
       </section>
-    </main>
+
+      <main class="activity-workspace">
+        <section class="problem-stage">
+          <div class="guide-banner" id="actGuideBanner" aria-live="polite">
+            <div class="guide-mascot" id="actGuideMascot" aria-hidden="true">🍓</div>
+            <div class="guide-text-wrap">
+              <div class="guide-step-tag" id="actGuideStepTag">KONU</div>
+              <p class="guide-message" id="actGuideMessage">Soru yükleniyor...</p>
+            </div>
+          </div>
+
+          <div class="activity-visual-stage" id="actVisualStage"></div>
+
+          <div class="activity-hint-row">
+            <button class="btn-hint" id="actHintBtn" type="button">💡 İpucu Göster</button>
+            <div class="activity-hint-box hidden" id="actHintBox"></div>
+          </div>
+
+          <div class="choices-grid" id="actChoicesGrid"></div>
+
+          <div class="feedback-bar hidden" id="actFeedbackBar" role="status" aria-live="polite">
+            <div class="feedback-text" id="actFeedbackText"></div>
+            <button class="btn-primary hidden" id="actNextBtn" type="button">Sonraki Soru →</button>
+          </div>
+        </section>
+
+        <aside class="numpad-panel activity-side">
+          <div class="side-encouragement">
+            <div class="side-owl">🦉</div>
+            <h3>Harika Gidiyorsun!</h3>
+            <p>Her doğru cevap sana <strong>1 Yıldız ⭐</strong> kazandırır. 5 yıldızda yeni çıkartma açılır!</p>
+          </div>
+          <div class="reward-meter">
+            <div class="reward-meter-top">
+              <span>🎁 Yeni Çıkartma İçin</span>
+              <span class="js-reward-text">0 / 5 ⭐</span>
+            </div>
+            <div class="reward-bar-track">
+              <div class="reward-bar-fill js-reward-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
   </div>
 
-  <!-- Confetti Canvas -->
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <!-- Sticker Album Modal -->
@@ -271,7 +470,11 @@
     </div>
   </div>
 
-  <script src="sound.js"></script>
-  <script src="app.js"></script>
+  <script src="sound.js?v=2"></script>
+  <script src="core.js?v=2"></script>
+  <script src="addition.js?v=2"></script>
+  <script src="subtraction.js?v=2"></script>
+  <script src="curriculum.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
